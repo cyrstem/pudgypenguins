@@ -9,6 +9,7 @@ import Env from './Env'
 import Controls from './Controls'
 
 import assets from './assets'
+import Player from './Player'
 
 export default class App {
     static instance
@@ -81,6 +82,7 @@ export default class App {
 
         this.camera.update()
         this.controls.update()
+       
 
         if (this.env)
             this.env.update()
@@ -109,7 +111,6 @@ export default class App {
             this.renderer.resize()
         if (this.env)
             this.env.resize()
-
 
 
     }

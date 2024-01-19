@@ -9,15 +9,13 @@ export default class Env {
         this.app = new App()
         this.config = this.app.config
         this.scene = this.app.scene
-        this.setPlayer()
+        this.time = this.app.time
+        this.player =new Player()
         this.setHelper()
         this.setFloor()
 
     }
-    setPlayer() {
-        this.player = new Player()
-       
-    }
+   
 
     testObject() {
         const cube = new THREE.Mesh(
@@ -34,13 +32,13 @@ export default class Env {
 
     setHelper() {
       
-        const ambientLight = new THREE.AmbientLight(0xb4e0ff , 1.5); // 
+        const ambientLight = new THREE.AmbientLight(0xffffff , 1.1); // 
         this.scene.add(ambientLight);
 
     }
 
     update() {
-  
+        this.player.update()
     }
     resize() {
 

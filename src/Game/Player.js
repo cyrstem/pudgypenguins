@@ -8,8 +8,11 @@ export default class Player {
         this.scene = this.app.scene
         this.controls = this.app.controls
         this.resources = this.app.resources
-        this.setup()
+        this.time = this.app.time
      
+        this.setup()
+       
+       
        
     }
     setup() {
@@ -22,12 +25,15 @@ export default class Player {
     }
 
     getPlayer() {
-         console.log('players',this.resources.items.player)
+         console.log('players',this.resources.items.player.animations)
+        // this.player = this.resources.items.player
         this.player = this.resources.items.player
         this.player.scale.set(1, 1, 1)
         this.scene.add(this.player)
-       
+        
     }
-
+    update(){
+        // console.log(this.player)
+    }
     
 }
