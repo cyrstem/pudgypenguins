@@ -32,8 +32,8 @@ export default class Renderer {
         this.instance.setClearColor(this.clearColor, 1)
         this.instance.setSize(this.config.width, this.config.height)
         this.instance.setPixelRatio(this.config.pixelRatio)
-        this.instance.toneMapping = THREE.ACESFilmicToneMapping
-        this.instance.toneMappingExposure =1
+        this.instance.toneMapping = THREE.LinearToneMapping
+        this.instance.toneMappingExposure = 1
     }
 
     resize() {
