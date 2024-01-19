@@ -32,12 +32,14 @@ export default class Renderer {
         this.instance.setClearColor(this.clearColor, 1)
         this.instance.setSize(this.config.width, this.config.height)
         this.instance.setPixelRatio(this.config.pixelRatio)
-        this.instance.toneMapping = THREE.LinearToneMapping
-        this.instance.toneMappingExposure = 1
+        this.instance.toneMapping = THREE.ACESFilmicToneMapping
+        //this.instance.toneMappingExposure = 0.5
+        this.instance.gammaFactor =2.2
+        this.instance.physicallyCorrectLights = true
     }
     skyLight(){
-        const light = new THREE.HemisphereLight(0xfffff, 0xb4e0ff,1.3)
-        light.position.set(0,18,0)
+        const light = new THREE.HemisphereLight(0xb4e0ff, 0xc6eaff,0.7)
+        light.position.set(0,1,0)
         this.scene.add(light)
     }
 

@@ -10,21 +10,15 @@ export default class Env {
         this.config = this.app.config
         this.scene = this.app.scene
         this.time = this.app.time
-        this.player =new Player()
+        this.player = new Player()
         this.setHelper()
         this.setFloor()
+   
 
     }
    
 
-    testObject() {
-        const cube = new THREE.Mesh(
-            new THREE.BoxGeometry(1, 1, 1),
-            new THREE.MeshBasicMaterial({ color: 0xb4e0ff })
-        )
-        this.scene.add(cube)
-
-    }
+   
     setFloor(){
         this.floor = new Floor()
     }

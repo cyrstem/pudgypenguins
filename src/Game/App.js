@@ -9,7 +9,7 @@ import Env from './Env'
 import Controls from './Controls'
 
 import assets from './assets'
-import Player from './Player'
+
 
 export default class App {
     static instance
@@ -25,7 +25,6 @@ export default class App {
 
         this.time = new Time()
         this.controls = new Controls()
-        //this.sizes = new Sizes()
         this.setConfig()
         this.setScene()
         this.setCamera()
@@ -82,6 +81,7 @@ export default class App {
 
         this.camera.update()
         this.controls.update()
+     
        
 
         if (this.env)
@@ -91,7 +91,7 @@ export default class App {
             this.renderer.update()
 
         window.requestAnimationFrame(() => {
-            this.update()
+         this.update()
         })
     }
     resize() {
@@ -101,7 +101,7 @@ export default class App {
         this.config.height = viewport.height
 
 
-        console.log(this.config)
+        // console.log(this.config)
 
         this.config.pixelRatio = Math.min(Math.max(window.devicePixelRatio, 1), 2)
 
