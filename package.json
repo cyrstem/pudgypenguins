@@ -1,0 +1,19 @@
+{
+  "name": "pudgypenguins",
+  "version": "1.0.0",
+  "description": "",
+  "main": "vite.config.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite serve --host",
+    "build": "vite build"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "events": "^3.3.0",
+    "three": "^0.160.0",
+    "vite": "^5.0.11",
+    "vite-plugin-glsl": "^1.2.1"
+  }
+}
