@@ -9,9 +9,10 @@ export default class Player {
         this.controls = this.app.controls
         this.resources = this.app.resources
         this.time = this.app.time
+        this.mixer = new THREE.AnimationMixer(this.resources.items)
 
         this.initPlayer()
-        this.testObject()
+        // this.testObject()
 
 
     }
@@ -22,6 +23,7 @@ export default class Player {
         )
         this.cube.position.y = 2
         this.scene.add(this.cube)
+        //console.log(this.mixer)
 
     }
     initPlayer() {
@@ -36,25 +38,27 @@ export default class Player {
     getPlayer() {
         this.player = this.resources.items.player
         this.player.scale.multiplyScalar(0.02)
+        // this.scene.add(this.player)
+        this.animate = this.player.animations[0]
+      
+        this.mixer = new THREE.AnimationMixer(this.player)
+
+        this.action = this.mixer.clipAction(this.animate)
+      
+        this.action.play()
+
         this.scene.add(this.player)
-        //     console.log('players',this.resources.items.fox.scene.children)
-        //     this.player = this.resources.items.fox.scene.children[0]
-        //     this.player.scale.multiplyScalar(0.01)
-        //     this.mixer = new THREE.AnimationMixer(this.resources.items.fox.scene)
-        //     this.animate = this.mixer.clipAction(this.resources.items.fox.animations[2])
-        //    // console.log(this.player.animations)
-        //    // this.player.scale.set(1, 1, 1)
-        //     this.scene.add(this.player)
-        //     this.animate.play()
+
 
     }
     update() {
-        //    if(this.mixer){
-        //     this.mixer.update()
-        //    }
+        if (this.mixer) {
+            this.mixer.update(this.time.delta)
+
+        }
 
 
-        this.cube.rotation.x += 0.06;
+        // this.cube.rotation.x += 0.06;
     }
 
 }

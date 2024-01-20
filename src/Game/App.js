@@ -47,7 +47,6 @@ export default class App {
         this.config = {}
 
         this.config.pixelRatio = Math.min(Math.max(window.devicePixelRatio, 1), 2)
-
         const viewport = this.stage.getBoundingClientRect()
         this.config.width = viewport.width
         this.config.height = viewport.height || window.innerHeight
@@ -81,9 +80,6 @@ export default class App {
 
         this.camera.update()
         this.controls.update()
-     
-       
-
         if (this.env)
             this.env.update()
 

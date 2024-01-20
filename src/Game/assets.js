@@ -6,7 +6,7 @@ export default [
             [
                 { name: 'player', source: '/models/Anim_Slide_01.fbx', type: 'fbx' },
                 { name: 'ground', source: '/models/Stage-setup.fbx', type: 'fbx' },
-                { name: 'fox', source: '/models/Fox.gltf', type: 'gltf' },
+                { name: 'stage', source: '/models/stageColorCorrected.fbx', type: 'fbx' },
                 {name: 'pickup',source: 'models/fish.fbx',type:' fbx'},
             ]
     }

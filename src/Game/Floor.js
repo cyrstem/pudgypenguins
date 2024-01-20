@@ -22,9 +22,9 @@ export default class Floor {
     setGround() {
 
         this.floor = this.resources.items.ground
-        this.floor.position.y =1
-        this.floor.scale.set(0.01, 0.01, 0.01)
-
+        //console.log(this.floor)
+        this.floor.position.y = 1
+        this.floor.scale.multiplyScalar(0.01)
         this.scene.add(this.floor)
 
     }

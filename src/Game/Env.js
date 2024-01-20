@@ -13,21 +13,15 @@ export default class Env {
         this.player = new Player()
         this.setHelper()
         this.setFloor()
-   
-
     }
-   
-
-   
-    setFloor(){
+    setFloor() {
         this.floor = new Floor()
     }
-
-
     setHelper() {
-      
-        const ambientLight = new THREE.AmbientLight(0xffffff , 1.1); // 
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 1.1); // 
         this.scene.add(ambientLight);
+        const direcionalLight = new THREE.DirectionalLight(0xffffff,1)
 
     }
 
