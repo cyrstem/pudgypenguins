@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import App from './App'
 import Player from './Player'
+import Fish from './Fish'
 import Floor from './Floor'
 
 
@@ -13,6 +14,7 @@ export default class Env {
         this.player = new Player()
         this.setHelper()
         this.setFloor()
+        this.setFish()
     }
     setFloor() {
         this.floor = new Floor()
@@ -20,10 +22,12 @@ export default class Env {
     }
     setHelper() {
 
-        const ambientLight = new THREE.AmbientLight(0xffffff, 1.1); // 
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5); // 
         this.scene.add(ambientLight);
-        const direcionalLight = new THREE.DirectionalLight(0xffffff,1)
 
+    }
+    setFish(){
+        this.fish = new Fish()
     }
 
     update() {
