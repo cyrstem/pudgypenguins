@@ -63,11 +63,21 @@ export default class Player {
     }
     playerMoves() {
         const { keys } = this.controls
+
         window.addEventListener('keydown', (e) => {
             if (keys.down['ArrowUp']) {
                
                 this.action.play()
-                this.player.position.z += 1 + this.speed
+                // this.player.position.z += 1 + this.speed
+                 const movementVector = new THREE.Vector3(
+                    Math.sin(this.player.rotation.y),
+                    0,
+                    Math.cos(this.player.rotation.y)
+                );
+                movementVector.multiplyScalar(1 + this.speed);
+
+                // Update player position
+                this.player.position.add(movementVector);
 
             }
             if (keys.down['ArrowDown']) {
@@ -95,7 +105,7 @@ export default class Player {
 
             }
             if (!keys.down['ArrowRight'] || keys.down['ArrowLeft']) {
-               gsap.to(this.player.rotation, { x: 0, y: 0, duration: 0.5 });
+              // gsap.to(this.player.rotation, { x: 0, y: 0, duration: 0.5 });
             }
         });
 
