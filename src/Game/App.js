@@ -53,6 +53,7 @@ export default class App {
 
     setCamera() {
         this.camera = new Camera()
+        
     }
 
     setRenderer() {

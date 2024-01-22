@@ -17,9 +17,8 @@ export default class Player {
         //controls 
         this.speed = 0.005
         this.rotation = 0
-        this.position = {}
-        this.positionCurrent = new THREE.Vector3()
-        this.positionPrev = null
+        // this.position = {}
+
     }
 
     testObject() {
@@ -51,7 +50,7 @@ export default class Player {
         this.action = this.mixer.clipAction(this.animate)
 
         // this.action.play()
-        this.player.position.set(-1.5, 0, -18)
+        this.player.position.set(-8, 0, -20)
         this.player.currentRotation = 0
 
         this.scene.add(this.player)
@@ -66,10 +65,10 @@ export default class Player {
 
         window.addEventListener('keydown', (e) => {
             if (keys.down['ArrowUp']) {
-               
+
                 this.action.play()
                 // this.player.position.z += 1 + this.speed
-                 const movementVector = new THREE.Vector3(
+                const movementVector = new THREE.Vector3(
                     Math.sin(this.player.rotation.y),
                     0,
                     Math.cos(this.player.rotation.y)
@@ -81,22 +80,31 @@ export default class Player {
 
             }
             if (keys.down['ArrowDown']) {
-               
-                this.action.play()
-                this.player.position.z -= 1 + this.speed
 
+                this.action.play()
+                //this.player.position.z -= 1 + this.speed
+                 // Calculate the new movement vector based on rotation angle
+                 const movementVector = new THREE.Vector3(
+                    Math.sin(this.player.rotation.y),
+                    0,
+                    Math.cos(this.player.rotation.y)
+                );
+                movementVector.multiplyScalar(1 + this.speed);
+
+                // Update player position
+                this.player.position.sub(movementVector);
             }
             if (keys.down['ArrowRight']) {
                 console.log('key pressing', this.controls.keys.down)
                 gsap.to(this.player.rotation, { y: this.player.rotation.y + Math.PI / 2, duration: 0.5 });
-                
+
                 // this.player.rotation.y += Math.PI -0.0666;
 
             }
             if (keys.down['ArrowLeft']) {
                 console.log('key pressing', this.controls.keys.down)
                 gsap.to(this.player.rotation, { y: this.player.rotation.y - Math.PI / 2, duration: 0.5 });
-           
+
             }
         })
         window.addEventListener('keyup', (e) => {
@@ -105,7 +113,7 @@ export default class Player {
 
             }
             if (!keys.down['ArrowRight'] || keys.down['ArrowLeft']) {
-              // gsap.to(this.player.rotation, { x: 0, y: 0, duration: 0.5 });
+                // gsap.to(this.player.rotation, { x: 0, y: 0, duration: 0.5 });
             }
         });
 

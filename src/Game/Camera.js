@@ -12,11 +12,12 @@ export default class Camera {
        // this.sizes = this.app.sizes
         this.stage = this.app.stage
         this.scene = this.app.scene
+      
        
         this.mode = 'debug'
 
         this.setInstance()
-        this.setModes()
+        this.setModes() 
     }
 
     setInstance() {
@@ -24,9 +25,10 @@ export default class Camera {
         this.instance.rotation.reorder('YXZ')
         
         //setting camera position
-        this.instance.position.set(-1.5, 5, -180)
-        this.instance.lookAt(0,0,0)
+   
         this.scene.add(this.instance)
+        console.log(this.instance.position)
+        this.target = this.instance.position
     }
 
     setModes() {
@@ -42,7 +44,7 @@ export default class Camera {
         this.modes.debug = {}
         this.modes.debug.instance = this.instance.clone()
         this.modes.debug.instance.rotation.reorder('YXZ')
-        this.modes.debug.instance.position.set(-1.5, 5, -18)
+        this.modes.debug.instance.position.set(-1.5, 9, -58)
 
         this.modes.debug.orbitControls = new OrbitControls(this.modes.debug.instance, this.stage)
         this.modes.debug.orbitControls.enabled = this.modes.debug.active
@@ -75,6 +77,13 @@ export default class Camera {
         this.instance.position.copy(this.modes[this.mode].instance.position)
         this.instance.quaternion.copy(this.modes[this.mode].instance.quaternion)
         //this.instance.updateMatrixWorld() // To be used in projection
+        //console.log(this.target)
+        // const targetPosition=this.player.position.clone().add(this.cameraOffset);
+        // gsap.to(this.target, { x: targetPosition.x, y: targetPosition.y, z: targetPosition.z, duration: 0.5 });
+
+        // // Make the camera look at the player
+        // this.camera.lookAt(this.player.position);
+
     }
     destroy() {
         this.modes.debug.orbitControls.destroy()
