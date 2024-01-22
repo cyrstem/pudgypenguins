@@ -18,6 +18,7 @@ export default class Player {
         this.speed = 0.005
         this.rotation = 0
         // this.position = {}
+        this.objectPickup= null
 
     }
 
@@ -75,7 +76,6 @@ export default class Player {
                 );
                 movementVector.multiplyScalar(1 + this.speed);
 
-                // Update player position
                 this.player.position.add(movementVector);
 
             }
@@ -83,7 +83,7 @@ export default class Player {
 
                 this.action.play()
                 //this.player.position.z -= 1 + this.speed
-                 // Calculate the new movement vector based on rotation angle
+                
                  const movementVector = new THREE.Vector3(
                     Math.sin(this.player.rotation.y),
                     0,
@@ -91,18 +91,18 @@ export default class Player {
                 );
                 movementVector.multiplyScalar(1 + this.speed);
 
-                // Update player position
+              
                 this.player.position.sub(movementVector);
             }
             if (keys.down['ArrowRight']) {
-                console.log('key pressing', this.controls.keys.down)
+                //console.log('key pressing', this.controls.keys.down)
                 gsap.to(this.player.rotation, { y: this.player.rotation.y + Math.PI / 2, duration: 0.5 });
 
                 // this.player.rotation.y += Math.PI -0.0666;
 
             }
             if (keys.down['ArrowLeft']) {
-                console.log('key pressing', this.controls.keys.down)
+               // console.log('key pressing', this.controls.keys.down)
                 gsap.to(this.player.rotation, { y: this.player.rotation.y - Math.PI / 2, duration: 0.5 });
 
             }
@@ -118,6 +118,16 @@ export default class Player {
         });
 
     }
+    objectPickup(){
+        if(this.player && this.player.objectPickup){
+            console.log(this.player)
+            // if(this.player.objectPickup.isNear(this.player.player.position)){
+                
+            // }
+        }  
+    }
+
+
     update() {
         if (this.mixer) {
             this.mixer.update(this.time.delta)

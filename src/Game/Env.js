@@ -18,7 +18,7 @@ export default class Env {
     }
     setFloor() {
         this.floor = new Floor()
-        //console.log(this.player)
+      
     }
     setHelper() {
 
@@ -28,6 +28,7 @@ export default class Env {
     }
     setFish(){
         this.fish = new Fish()
+        this.player.objectPickup = this.fish
     }
 
     update() {
