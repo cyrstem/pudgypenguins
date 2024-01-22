@@ -24,7 +24,7 @@ export default class Camera {
         this.instance.rotation.reorder('YXZ')
         
         //setting camera position
-        this.instance.position.set(10,10,100)
+        this.instance.position.set(-1.5, 5, -180)
         this.instance.lookAt(0,0,0)
         this.scene.add(this.instance)
     }
@@ -42,7 +42,7 @@ export default class Camera {
         this.modes.debug = {}
         this.modes.debug.instance = this.instance.clone()
         this.modes.debug.instance.rotation.reorder('YXZ')
-        this.modes.debug.instance.position.set(5, 5, 5)
+        this.modes.debug.instance.position.set(-1.5, 5, -18)
 
         this.modes.debug.orbitControls = new OrbitControls(this.modes.debug.instance, this.stage)
         this.modes.debug.orbitControls.enabled = this.modes.debug.active

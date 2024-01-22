@@ -9,7 +9,6 @@ export default class Renderer {
         this.app = new App()
         this.config = this.app.config
         this.time = this.app.time
-        //this.sizes = this.app.sizes
         this.scene = this.app.scene
         this.camera = this.app.camera
         this.skyLight()
@@ -33,11 +32,11 @@ export default class Renderer {
         this.instance.setSize(this.config.width, this.config.height)
         this.instance.setPixelRatio(this.config.pixelRatio)
         this.instance.toneMapping = THREE.CineonToneMapping
-        this.instance.toneMappingExposure = 1.5
+        this.instance.toneMappingExposure = 1
         
     }
     skyLight(){
-        const light = new THREE.HemisphereLight(0xb4e0ff, 0xffffff,1)
+        const light = new THREE.HemisphereLight(0xb4e0ff, 0xffffff,5)
         // light.position.set(0,1,0)
         this.scene.add(light)
     }

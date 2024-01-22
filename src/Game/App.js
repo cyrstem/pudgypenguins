@@ -1,7 +1,6 @@
 import * as THREE from 'three'
 
 import Time from './Utils/Time'
-//import Sizes from './Utils/Sizes'
 import Resources from './Resources'
 import Renderer from './Renderer'
 import Camera from './Camera'
@@ -9,7 +8,6 @@ import Env from './Env'
 import Controls from './Controls'
 
 import assets from './assets'
-
 
 export default class App {
     static instance
@@ -32,39 +30,34 @@ export default class App {
         this.setResources()
         this.setEnv()
 
-
-
-
         window.addEventListener('resize', () => {
             this.resize()
         })
 
         this.update()
-
-
     }
+
+
     setConfig() {
         this.config = {}
-
         this.config.pixelRatio = Math.min(Math.max(window.devicePixelRatio, 1), 2)
         const viewport = this.stage.getBoundingClientRect()
         this.config.width = viewport.width
         this.config.height = viewport.height || window.innerHeight
-
-
     }
+
     setScene() {
 
         this.scene = new THREE.Scene()
     }
+
     setCamera() {
         this.camera = new Camera()
     }
+
     setRenderer() {
         this.renderer = new Renderer({ rendererInstance: this.rendererInstance })
-
         this.stage.appendChild(this.renderer.instance.domElement)
-
     }
 
     setResources() {
@@ -79,7 +72,7 @@ export default class App {
     update() {
 
         this.camera.update()
-        this.controls.update()
+        //  this.controls.update()
         if (this.env)
             this.env.update()
 
@@ -96,9 +89,6 @@ export default class App {
         this.config.width = viewport.width
         this.config.height = viewport.height
 
-
-        // console.log(this.config)
-
         this.config.pixelRatio = Math.min(Math.max(window.devicePixelRatio, 1), 2)
 
         if (this.camera)
@@ -107,7 +97,5 @@ export default class App {
             this.renderer.resize()
         if (this.env)
             this.env.resize()
-
-
     }
 }

@@ -11,40 +11,47 @@ export default class Controls {
 
     }
     setKeys() {
-        this.keys = {}
 
-        this.keys.map = [
-            {
-                codes: ['ArrowUp'],
-                name: 'forward'
-            },
-            {
-                codes: ['ArrowRight'],
-                name: 'right'
-            },
-            {
-                codes: ['ArrowLeft'],
-                name: 'left'
-            },
-            {
-                codes: ['ArrowDown'],
-                name: 'down'
-            },
-            {
-                codes: [' '],
-                name: 'space'
-            }
+        this.keys = {
+            map: [
+                {
+                    codes: ['ArrowUp'],
+                    name: 'forward'
+                },
+                {
+                    codes: ['ArrowRight'],
+                    name: 'right'
+                },
+                {
+                    codes: ['ArrowLeft'],
+                    name: 'left'
+                },
+                {
+                    codes: ['ArrowDown'],
+                    name: 'down'
+                },
+                {
+                    codes: [' '],
+                    name: 'space'
+                }
+            ],
+            down: {}
+        };
 
 
-        ]
 
-        this.keys.down ={}
-
-        window.addEventListener('keydown', (code)=>{
-           // console.log(code.key)
+        window.addEventListener('keydown', (code) => {
+            const { key } = event;
+            this.keys.down[key] = true
+            // console.log(code.key)
         })
+        window.addEventListener('keyup', (code => {
+            // console.log('up',code.key)
+            const { key } = event;
+            this.keys.down[key] = false
+        }))
     }
-    update(){
+    update() {
 
     }
 }
